@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Архив японских ретро-видеокамер{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Фон с текстурой старой бумаги -->
+    <div class="paper-texture"></div>
+    <div class="scan-lines-vintage"></div>
+    
+    <!-- Главный контейнер -->
+    <div class="vintage-container">
+        
+        <!-- Боковая панель как у старых каталогов -->
+        <aside class="catalog-sidebar">
+            <div class="sidebar-header">
+                <div class="japanese-seal">㊙</div>
+                <h2>カタログ</h2>
+                <p>Catalog 1980-2010</p>
+            </div>
+            
+            <nav class="catalog-nav">
+                <div class="nav-section">
+                    <h3>brand</h3>
+                    <div class="manufacturer-list">
+                        {% for manufacturer in manufacturers %}
+                        <a href="/cameras/list/?manufacturer={{ manufacturer.slug }}" class="manufacturer-item">
+                            <span class="brand-icon {{ manufacturer.slug|lower }}"></span>
+                            {{ manufacturer.name }}
+                            <span class="model-count">{{ manufacturer.camera_set.count }}</span>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <div class="nav-section">
+                    <h3>recording format</h3>
+                    <div class="media-type-list">
+                        {% for format in recording_formats %}
+                        <a href="/cameras/list/?format={{ format.slug }}" class="media-type-item">
+                            <span class="media-icon {{ format.slug|lower }}"></span>
+                            {{ format.name }}
+                            <span class="item-count">{{ format.camera_set.count }}</span>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Основное содержание -->
+        <main class="vintage-content">
+            {% block content %}
+            {% endblock %}
+        </main>
+    </div>
+
+    <script src="/static/js/search_autocomplete.js"></script>
+</body>
+</html>

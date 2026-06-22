@@ -1,0 +1,49 @@
+# Создайте файл .gitignore
+@"
+# Виртуальное окружение
+venv/
+env/
+ENV/
+*.venv
+
+# Кэш Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pyc
+
+# База данных
+*.sqlite3
+db.sqlite3
+
+# Собранная статика
+staticfiles/
+
+# Медиа файлы пользователей
+media/
+
+# Переменные окружения
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Логи
+*.log
+*.pid
+*.seed
+*.pid.lock
+
+# Директории для тестов
+.coverage
+.tox
+.pytest_cache
+"@ | Out-File -FilePath .gitignore -Encoding utf8
